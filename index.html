@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手势识别沙子模拟</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>手势识别沙子模拟</h1>
+            <p>将手指并拢向下撒沙子</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="video-section">
+                <video id="video" class="video" autoplay muted playsinline></video>
+                <canvas id="videoCanvas" class="video-canvas"></canvas>
+                <div class="video-overlay">
+                    <div id="gestureStatus" class="gesture-status">等待手势...</div>
+                    <div id="particleCount" class="particle-count">沙粒数量: 0</div>
+                </div>
+            </div>
+            
+            <div class="canvas-section">
+                <canvas id="sandCanvas" class="sand-canvas"></canvas>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="startBtn" class="btn primary">开始摄像头</button>
+            <button id="resetBtn" class="btn secondary">重置沙子</button>
+            <button id="pauseBtn" class="btn secondary">暂停</button>
+        </div>
+        
+        <div class="settings">
+            <label>
+                沙子颜色:
+                <select id="colorMode">
+                    <option value="rainbow">彩虹</option>
+                    <option value="warm">暖色</option>
+                    <option value="cool">冷色</option>
+                    <option value="gold">金色</option>
+                </select>
+            </label>
+            <label>
+                沙子大小:
+                <input type="range" id="sandSize" min="2" max="8" value="4">
+            </label>
+        </div>
+    </div>
+    
+    <script src="gesture-detector.js"></script>
+    <script src="sand-simulator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
