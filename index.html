@@ -1,62 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>手势识别沙子模拟</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-</head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>手势识别沙子模拟</h1>
-            <p>将手指并拢向下撒沙子</p>
-        </div>
-        
-        <div class="main-content">
-            <div class="video-section">
-                <video id="video" class="video" autoplay muted playsinline></video>
-                <canvas id="videoCanvas" class="video-canvas"></canvas>
-                <div class="video-overlay">
-                    <div id="gestureStatus" class="gesture-status">等待手势...</div>
-                    <div id="particleCount" class="particle-count">沙粒数量: 0</div>
-                </div>
-            </div>
-            
-            <div class="canvas-section">
-                <canvas id="sandCanvas" class="sand-canvas"></canvas>
-            </div>
-        </div>
-        
-        <div class="controls">
-            <button id="startBtn" class="btn primary">开始摄像头</button>
-            <button id="resetBtn" class="btn secondary">重置沙子</button>
-            <button id="pauseBtn" class="btn secondary">暂停</button>
-        </div>
-        
-        <div class="settings">
-            <label>
-                沙子颜色:
-                <select id="colorMode">
-                    <option value="rainbow">彩虹</option>
-                    <option value="warm">暖色</option>
-                    <option value="cool">冷色</option>
-                    <option value="gold">金色</option>
-                </select>
-            </label>
-            <label>
-                沙子大小:
-                <input type="range" id="sandSize" min="2" max="8" value="4">
-            </label>
-        </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>手势交互流沙 Demo</title>
+    <style>
+      html, body { height: 100%; margin: 0; background: #000; overflow: hidden; }
+      .wrap { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+      video#cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+      canvas#overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      .hud { position: absolute; left: 12px; bottom: 12px; color: #fff; font: 14px/1.4 system-ui, Arial; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+      .hud b { color: #9ef01a; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <video id="cam" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="hud" id="hud">
+        <div>手势：拇指+食指 <b>捏合</b> 触发“撒沙”</div>
+        <div>提示：首次打开需授权摄像头；若镜像方向不对，可注释 video 的 scaleX(-1)</div>
+        <div id="status">状态：初始化中…</div>
+      </div>
     </div>
-    
-    <script src="gesture-detector.js"></script>
-    <script src="sand-simulator.js"></script>
-    <script src="app.js"></script>
-</body>
-</html>
+    <script type="module" src="./main.js"></script>
+  </body>
+  </html>
+
+
